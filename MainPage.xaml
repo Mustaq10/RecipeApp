@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecipeApp.MainPage"
+             Title="Recipes">
+
+    <Grid RowDefinitions="Auto,*">
+        <Frame Grid.Row="0" BackgroundColor="LightBlue" Padding="10">
+            <Label Text="Recipes List" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+        </Frame>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="RecipesCollection"
+                        IsGrouped="True"
+                        SelectionMode="Single"
+                        SelectionChanged="RecipesCollection_SelectionChanged">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate>
+                    <Label FontSize="18" FontAttributes="Bold" 
+                           BackgroundColor="Gray" TextColor="White"
+                           Padding="5"
+                           Text="{Binding GroupName}"/>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Margin="10" Padding="10">
+                        <Image Source="{Binding Image}" HeightRequest="80" WidthRequest="80"/>
+                        <Label Text="{Binding Name}" FontSize="Medium" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
